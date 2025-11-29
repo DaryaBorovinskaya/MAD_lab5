@@ -105,13 +105,13 @@ app.layout = html.Div([
     html.H1("Акции СБЕР с линиями поддержки/сопротивления", style={'textAlign': 'center'}),
 
     html.Div([
-        html.Label("Количество пар линий:", style={'fontSize': 16}),
+        html.Label("Количество пар линий:", style={'fontSize': 30}),
         dcc.Dropdown(
             id='line-count-dropdown',
             options=[{'label': str(count), 'value': count} for count in possible_line_counts],
             value=2,
             clearable=False,
-            style={'width': '200px', 'margin': '10px'}
+            style={'width': '200px', 'margin': '10px', 'fontSize': 30}
         )
     ], style={
         'display': 'flex',
@@ -196,17 +196,11 @@ def update_graph(selected_line_count):
             y=res_line,
             mode='lines',
             line=dict(color='red', dash='dot', width=1),
-            name=f'Сопротивление {idx+1}',
+            name=f'Сопротивл. {idx+1}',
             showlegend=False
         ))
 
     fig.update_layout(
-        title={
-            'text': f"Акции СБЕР с параллельными линиями (линий: {len(trend_lines_support)})",
-            'x': 0.5,
-            'xanchor': 'center',
-            'font': {'size': 24, 'color': '#2C3E50'}
-        },
         xaxis_title="Дата",
         yaxis_title="Цена",
         xaxis_rangeslider_visible=False,
@@ -216,7 +210,7 @@ def update_graph(selected_line_count):
         plot_bgcolor="white",
         paper_bgcolor="white",
         hoverlabel=dict(
-            font_size=14,
+            font_size=20,
             font_family="Arial",
             bgcolor="rgba(255, 255, 255, 0.95)",
             bordercolor="black",
@@ -228,7 +222,7 @@ def update_graph(selected_line_count):
             y=1.02,
             xanchor="left",
             x=0.01,
-            bgcolor="rgba(255, 255, 255, 0.8)"
+            bgcolor="rgba(255, 255, 255, 0.8)",
         )
     )
 
