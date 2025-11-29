@@ -1,5 +1,4 @@
 https://www.finam.ru/page/dashboard/
 
-![alt text](image.png)
-
+цены на акции СБЕР с 29 мая 2025 года по 28 ноября 2025 года
 период - 1 день
